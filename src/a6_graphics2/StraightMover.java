@@ -1,30 +1,18 @@
-import java.awt.Graphics;
-
-public class StraightMover {
-    private int x;
-    private int y;
-    private int xDirection;
-    private int yDirection;
-    private Sprite sprite;
+/*
+ * MIT 6.092 - Assignment 6.
+ *
+ * StraightMover moves a Sprite in a straight line and lets it travel off the
+ * edge of the screen (no bouncing). After the optional "Reducing Duplication"
+ * step, all of its logic is the shared code in AbstractMover, so this class
+ * only needs a constructor.
+ */
+public class StraightMover extends AbstractMover {
 
     /** Create a StraightMover that positions sprite at (startX, startY). */
     public StraightMover(int startX, int startY, Sprite sprite) {
-        x = startX;
-        y = startY;
-        this.sprite = sprite;
+        super(startX, startY, sprite);
     }
 
-    /** Starts moving the object in the direction (xIncrement, yIncrement). */
-    public void setMovementVector(int xIncrement, int yIncrement) {
-        xDirection = xIncrement;
-        yDirection = yIncrement;
-    }
-
-    public void draw(Graphics graphics) {
-        sprite.draw(graphics, x, y);
-
-        // Move the center of the object each time we draw it
-        x += xDirection;
-        y += yDirection;
-    }
+    // No onMoved() override: a StraightMover never changes direction, so it
+    // simply moves off the edge of the screen.
 }

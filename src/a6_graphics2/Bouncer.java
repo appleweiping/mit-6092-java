@@ -1,37 +1,25 @@
-import java.awt.Graphics;
-
-public class Bouncer {
-    private int x;
-    private int y;
-    private int xDirection;
-    private int yDirection;
-    private Sprite sprite;
+/*
+ * MIT 6.092 - Assignment 6.
+ *
+ * Bouncer moves a Sprite and reverses direction when it hits the edges of the
+ * window. After the optional "Reducing Duplication" step, the shared movement
+ * code lives in AbstractMover; Bouncer only supplies the edge-bounce behavior
+ * via onMoved().
+ */
+public class Bouncer extends AbstractMover {
 
     /** Create a Bouncer that positions sprite at (startX, startY). */
     public Bouncer(int startX, int startY, Sprite sprite) {
-        x = startX;
-        y = startY;
-        this.sprite = sprite;
+        super(startX, startY, sprite);
     }
 
-    /** Starts moving the object in the direction (xIncrement, yIncrement). */
-    public void setMovementVector(int xIncrement, int yIncrement) {
-        xDirection = xIncrement;
-        yDirection = yIncrement;
-    }
-
-    /** Draws the sprite at its current position on to surface. */
-    public void draw(Graphics surface) {
-        // Draw the sprite
-        sprite.draw(surface, x, y);
-
-        // Move the object each time we draw it
-        x += xDirection;
-        y += yDirection;
-
-        // If we have hit the edge and are moving in the wrong direction, reverse direction
-        // We check the direction because if a box is placed near the wall, we would get "stuck"
-        // rather than moving in the right direction
+    /**
+     * If we have hit an edge and are moving in the wrong direction, reverse
+     * direction. We check the direction because if a box is placed near the
+     * wall we would get "stuck" rather than moving in the right direction.
+     */
+    @Override
+    protected void onMoved() {
         if ((x <= 0 && xDirection < 0) ||
                 (x + sprite.getWidth() >= SimpleDraw.WIDTH && xDirection > 0)) {
             xDirection = -xDirection;
