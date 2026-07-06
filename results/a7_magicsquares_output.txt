@@ -1,0 +1,23 @@
+Mercury.txt (8x8), candidate magic constant = 260
+  row 0 sum = 260 (ok)
+  row 1 sum = 260 (ok)
+  row 2 sum = 260 (ok)
+  row 3 sum = 260 (ok)
+  row 4 sum = 260 (ok)
+  row 5 sum = 260 (ok)
+  row 6 sum = 260 (ok)
+  row 7 sum = 260 (ok)
+Mercury.txt: IS a magic square (all rows, columns and both diagonals = 260).
+
+Luna.txt (9x9), candidate magic constant = 369
+  row 0 sum = 369 (ok)
+  row 1 sum = 369 (ok)
+  row 2 sum = 369 (ok)
+  row 3 sum = 369 (ok)
+  row 4 sum = 369 (ok)
+  row 5 sum = 369 (ok)
+  row 6 sum = 369 (ok)
+  row 7 sum = 369 (ok)
+  row 8 sum = 369 (ok)
+Luna.txt: IS a magic square (all rows, columns and both diagonals = 369).
+
